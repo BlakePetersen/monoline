@@ -43,6 +43,19 @@ Open a new Claude Code prompt to see it. The installer copies `statusline.sh`
 to `~/.claude/statusline-command.sh` and merges a `statusLine` block into
 `~/.claude/settings.json` without touching your other settings.
 
+### Syncing edits
+
+The repo and the live `~/.claude/statusline-command.sh` are independent copies.
+The two directions:
+
+| Direction | Command |
+|---|---|
+| repo → live (deploy a change) | `./install.sh` |
+| live → repo (capture an in-place edit) | `./sync.sh` |
+
+`sync.sh` is a no-op when the two are already identical, so it's safe to run
+before every commit.
+
 ## Tuning
 
 Edit the constants near the top of `statusline.sh`:
